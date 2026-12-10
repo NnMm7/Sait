@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming Garden — ювелирный дом</title>
+    <meta name="description" content="Blooming Garden — авторские украшения ручной работы. Коллекции серёг, колец, подвесок и браслетов из серебра и золота.">
+    <meta name="theme-color" content="#d6336c" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141013" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <meta name="format-detection" content="telephone=no">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🌸</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap">
+    </noscript>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ПАДАЮЩИЕ ЛЕПЕСТКИ -->
+<div class="petals" id="petals" aria-hidden="true"></div>
+<!-- ШАПКА -->
+<header class="site-header" id="top">
+    <div class="container header-inner">
+        <a href="#/" class="logo" aria-label="Blooming Garden — на главную">
+            <span class="logo-icon">🌸</span>
+            <span class="logo-text">Blooming<em>Garden</em></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+            <ul>
+                <li><a href="#/" data-nav="home">Главная</a></li>
+                <li><a href="#/collections" data-nav="collections">Коллекции</a></li>
+                <li><a href="#/catalog" data-nav="catalog">Каталог</a></li>
+                <li><a href="#/promotions" data-nav="promotions">Акции</a></li>
+                <li><a href="#/articles" data-nav="articles">Статьи</a></li>
+                <li><a href="#/boutiques" data-nav="boutiques">Бутики</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="loginBtn" aria-label="Войти" title="Войти">👤</button>
+            <button class="icon-btn" id="contactToggle" aria-label="Связаться с нами" title="Контакты">✉️</button>
+            <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
+                <span class="theme-icon-light">☀️</span>
+                <span class="theme-icon-dark">🌙</span>
+            </button>
+            <button class="icon-btn" id="searchToggle" aria-label="Поиск" title="Поиск">🔍</button>
+            <button class="icon-btn wishlist-btn" id="wishlistToggle" aria-label="Избранное" title="Избранное">
+                ♡<span class="cart-badge wishlist-badge" id="wishlistBadge">0</span>
+            </button>
+            <button class="icon-btn cart-btn" id="cartToggle" aria-label="Корзина" title="Корзина">
+                🛒<span class="cart-badge" id="cartBadge">0</span>
+            </button>
+            <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="search-bar" id="searchBar">
+        <div class="container">
+            <input type="search" id="searchInput" placeholder="Найти украшение: серьги, кольцо, подвеска…" aria-label="Поиск украшений">
+            <button class="btn btn-small" id="searchClear">Сбросить</button>
+        </div>
+    </div>
+
+    <div class="contact-bar is-hidden" id="contactBar">
+        <div class="container contact-bar-inner">
+            <a href="tel:+79258379334" class="btn btn-ghost btn-small">📞 Позвонить: +7 (925) 837-93-34</a>
+            <a href="mailto:bloominggarden@mail.ru" class="btn btn-ghost btn-small">✉️ Написать: bloominggarden@mail.ru</a>
+        </div>
+    </div>
+</header>
+<!-- КОНТЕНТ (SPA) -->
+<main id="app"></main>
+<!-- ПОДВАЛ -->
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <h4>Blooming Garden</h4>
+            <p>Ювелирный дом авторских украшений. Серебро 925, золото 585.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Навигация</h4>
+            <nav aria-label="Навигация в подвале — разделы">
+                <a href="#/collections">Коллекции</a>
+                <a href="#/catalog">Каталог</a>
+                <a href="#/promotions">Акции</a>
+                <a href="#/articles">Статьи</a>
+            </nav>
+        </div>
+        <div class="footer-col">
+            <h4>Помощь</h4>
+            <nav aria-label="Навигация в подвале — помощь">
+                <a href="#/catalog">Оформить заказ</a>
+                <a href="#/articles">Статьи о камнях</a>
+                <a href="#/boutiques">Бутики</a>
+            </nav>
+        </div>
+        <div class="footer-col">
+            <h4>Контакты</h4>
+            <p><a href="tel:+79258379334">+7 (925) 837-93-34</a></p>
+            <p><a href="mailto:bloominggarden@mail.ru">bloominggarden@mail.ru</a></p>
+        </div>
+    </div>
+    <div class="footer-copy">© 2026 Blooming Garden. Все права защищены.</div>
+</footer>
+<!-- КОРЗИНА -->
+<aside class="cart-panel"
+       id="cartPanel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="cartPanelTitle"
+       aria-hidden="true">
+    <div class="cart-panel-head">
+        <h3 id="cartPanelTitle">Корзина</h3>
+        <button class="icon-btn" id="cartClose" aria-label="Закрыть корзину">✕</button>
+    </div>
+
+    <div class="cart-filters">
+        <label>Категория
+            <select id="cartCategoryFilter">
+                <option value="all">Все</option>
+                <option value="earrings">Серьги</option>
+                <option value="rings">Кольца</option>
+                <option value="pendants">Подвески</option>
+                <option value="bracelets">Браслеты</option>
+            </select>
+        </label>
+        <label>Коллекция
+            <select id="cartCollectionFilter">
+                <option value="all">Все коллекции</option>
+                <option value="spring">Весенний сад</option>
+                <option value="green">Зелёный луч</option>
+                <option value="citrine">Солнечные цветы</option>
+                <option value="pearl">Жемчужный сад</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="cart-panel-body" id="cartItems"></div>
+    <div class="cart-panel-foot">
+        <div class="cart-total">Итого: <strong id="cartTotal">0 ₽</strong></div>
+        <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ</button>
+        <button class="btn btn-ghost btn-block" id="clearCartBtn">Очистить корзину</button>
+    </div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<!-- УВЕДОМЛЕНИЯ -->
+<div class="toast-area" id="toastArea" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-content" id="modalContent"></div>
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
